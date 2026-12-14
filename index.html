@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanjai B | Software Engineer: AI Systems, RAG &amp; Full Stack</title>
+    <meta name="description" content="Sanjai B is a software engineer building production RAG systems, enterprise AI tools and full-stack applications. Final-year B.Tech, graduating March 2027." />
+    <meta name="author" content="Sanjai B" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sanjai B | Software Engineer, AI Systems &amp; Full Stack" />
+    <meta property="og:description" content="I build AI systems that business teams actually use." />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sanjai B",
+        "jobTitle": "Software Engineer",
+        "alumniOf": "Amrita School of Engineering",
+        "knowsAbout": ["Retrieval-Augmented Generation", "Agentic AI", "Machine Learning", "Full-Stack Development"],
+        "sameAs": ["https://github.com/Sanjai1232005", "https://www.linkedin.com/in/sanjai-balasubramaniam-38aa8b31b/"]
+      }
+    </script>
+    <script>
+      document.documentElement.classList.add('js');
+      // Play the intro once per tab; skip it for deep links and reduced motion.
+      try {
+        if (!location.hash && !sessionStorage.getItem('intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('intro');
+          sessionStorage.setItem('intro', '1');
+          var skip = function () { document.documentElement.classList.remove('intro'); };
+          addEventListener('pointerdown', skip, { once: true });
+          addEventListener('keydown', skip, { once: true });
+          addEventListener('wheel', skip, { once: true, passive: true });
+        }
+      } catch (e) {}
+      // If the app bundle never loads, drop the class so content is not left hidden.
+      window.addEventListener('error', function (e) {
+        if (e.target && e.target.tagName === 'SCRIPT') document.documentElement.classList.remove('js');
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-ssr/
+
+# The resume contains a phone number; keep it out of a public repo.
+*.pdf

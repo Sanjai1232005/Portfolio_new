@@ -1,0 +1,745 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #09090a;
+  --color-surface: #0f0f11;
+  --color-raised: #151518;
+  --color-line: rgb(236 232 224 / 0.1);
+  --color-line-strong: rgb(236 232 224 / 0.2);
+  --color-ink: #edebe6;
+  --color-muted: #a5a29b;
+  --color-faint: #7d7a74;
+  --color-accent: #f0a868;
+
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  /* Film grain: breaks up flat near-black without adding colour. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  section[id],
+  article[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  /* Hero name: soft top-to-bottom shading. Padding keeps the italic and the "j" from being clipped. */
+  .name-ink,
+  .name-accent {
+    display: inline-block;
+    padding: 0 0.04em 0.12em;
+    margin-bottom: -0.12em;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .name-ink {
+    background-image: linear-gradient(175deg, #fffdf8 30%, #b9ad9c 95%);
+  }
+  .name-accent {
+    background-image: linear-gradient(170deg, #ffd2a6 15%, #e08a43 85%);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.875rem;
+    padding-inline: 1.25rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent);
+  }
+  .btn-ghost {
+    border-color: var(--color-line-strong);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+  }
+  .btn .arrow,
+  .link .arrow {
+    transition: transform 0.25s var(--ease-out-soft);
+  }
+  .btn:hover .arrow,
+  .link:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 5px;
+    transition: text-decoration-color 0.2s, color 0.2s;
+  }
+  .link:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .tags li {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+    border: 1px solid var(--color-line);
+    border-radius: 3px;
+    padding: 0.25rem 0.5rem;
+  }
+
+  /* Cursor-following light on project panels. */
+  .spot {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-surface);
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .spot:hover {
+    border-color: var(--color-line-strong);
+  }
+  .spot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(32rem circle at var(--mx, 50%) var(--my, 0%), rgb(240 168 104 / 0.075), transparent 60%);
+  }
+  @media (hover: hover) {
+    .spot:hover::before {
+      opacity: 1;
+    }
+  }
+
+  .dotgrid {
+    background-image: radial-gradient(rgb(236 232 224 / 0.09) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
+
+/* Entrance animations only apply when JS is running, so content is never stuck hidden. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out-soft) var(--delay, 0ms),
+    transform 0.7s var(--ease-out-soft) var(--delay, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease-out-soft) var(--delay, 0ms) both;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.flow {
+  stroke-dasharray: 4 6;
+  animation: flow 1.4s linear infinite;
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(150px);
+  }
+}
+.scan {
+  animation: scan 5s ease-in-out infinite;
+}
+
+/* Hero name */
+.name-mask {
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+@keyframes letter-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+.letter {
+  /* Wider paint box for overhanging glyphs, cancelled by the margin so spacing is unchanged. */
+  padding-inline: 0.14em;
+  margin-inline: -0.14em;
+  animation: letter-up 1s var(--ease-out-soft) var(--delay, 0ms) both;
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+.grow-x {
+  transform-origin: left;
+  animation: grow-x 0.9s var(--ease-out-soft) 0.9s both;
+}
+
+/* Ambient light */
+@keyframes drift {
+  50% {
+    transform: translate(-6rem, 3rem) scale(1.12);
+  }
+}
+.drift {
+  animation: drift 14s ease-in-out infinite;
+}
+.cursor-glow {
+  opacity: 0;
+  transition: opacity 0.6s;
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 30%), rgb(240 168 104 / 0.09), transparent 70%);
+}
+@media (hover: hover) {
+  #top:hover .cursor-glow {
+    opacity: 1;
+  }
+}
+
+/* Section headings: the rule draws across, then the title wipes up. */
+.draw-rule {
+  position: relative;
+}
+.draw-rule::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-line-strong);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease-out-soft);
+}
+.js [data-reveal].draw-rule:not(.is-in)::before {
+  transform: scaleX(0);
+}
+.wipe {
+  transition:
+    clip-path 1s var(--ease-out-soft) 0.15s,
+    transform 1s var(--ease-out-soft) 0.15s;
+  clip-path: inset(-10% -5% -20% -5%);
+}
+.js [data-reveal]:not(.is-in) .wipe {
+  clip-path: inset(-10% -5% 100% -5%);
+  transform: translateY(0.35em);
+}
+
+/* Experience timeline */
+@media (width >= 48rem) {
+  .timeline {
+    position: relative;
+  }
+  .timeline::before,
+  .timeline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .timeline::before {
+    top: 0.75rem;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(var(--color-accent), transparent);
+    transform-origin: top;
+    transition: transform 1.6s var(--ease-out-soft) 0.2s;
+  }
+  .timeline::after {
+    top: 0.75rem;
+    width: 7px;
+    height: 7px;
+    margin-left: -3px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px rgb(240 168 104 / 0.15);
+  }
+  .js .timeline:not(.is-in)::before {
+    transform: scaleY(0);
+  }
+}
+
+/* Diagrams assemble step by step */
+.stage {
+  transition: opacity 0.5s ease calc(var(--i, 0) * 140ms);
+}
+.js [data-build]:not(.is-in) .stage {
+  opacity: 0;
+}
+
+/* Small hover responses */
+.spot {
+  transition:
+    border-color 0.3s,
+    transform 0.4s var(--ease-out-soft),
+    box-shadow 0.4s var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .spot:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.9);
+  }
+  .tags li {
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .tags li:hover {
+    color: var(--color-ink);
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+}
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .btn:hover::after {
+    transform: translateX(110%);
+    transition: transform 0.7s var(--ease-out-soft);
+  }
+}
+
+/* Intro */
+.intro-screen {
+  display: none;
+}
+.intro .intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--color-bg);
+  animation: intro-out 0.5s ease 1.7s forwards;
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+    visibility: hidden;
+  }
+}
+.orbit {
+  position: relative;
+  width: 5.5rem;
+  height: 5.5rem;
+}
+.orbit i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  animation: spin 1.8s linear infinite;
+}
+.orbit i + i {
+  inset: 1rem;
+  animation: spin 1.1s linear infinite reverse;
+}
+.orbit i::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 14px 2px rgb(240 168 104 / 0.7);
+}
+.orbit b {
+  position: absolute;
+  inset: 2.3rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  box-shadow: 0 0 22px 6px rgb(240 168 104 / 0.35);
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.intro-name {
+  font-size: 2.75rem;
+  animation: rise 0.7s var(--ease-out-soft) 0.15s both;
+}
+.intro-line {
+  padding-inline: 1rem;
+  text-align: center;
+  animation: rise 0.7s var(--ease-out-soft) 0.4s both;
+}
+.intro-bar {
+  width: 9rem;
+  height: 1px;
+  background: var(--color-accent);
+  transform-origin: left;
+  animation: grow-x 1.5s ease-in-out 0.15s both;
+}
+/* Hold the hero entrance until the intro lifts. */
+.intro #top .rise,
+.intro #top .letter {
+  animation-delay: calc(var(--delay, 0ms) + 1.7s);
+}
+.intro #top .grow-x {
+  animation-delay: 2.6s;
+}
+
+/* "Live" indicator on the demo button */
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1f9d55;
+  box-shadow: 0 0 0 0 rgb(31 157 85 / 0.6);
+  animation: live 1.8s ease-out infinite;
+}
+@keyframes live {
+  to {
+    box-shadow: 0 0 0 7px rgb(31 157 85 / 0);
+  }
+}
+
+/* Role line under the name: a tidy list on phones, one line from tablet up */
+.roles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+}
+.roles li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.roles li::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--color-accent);
+  transform: rotate(45deg);
+}
+@media (width >= 40rem) {
+  .roles {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.4rem 0;
+  }
+  .roles {
+    font-size: 0.8125rem;
+  }
+  .roles li::before {
+    display: none;
+  }
+  .roles li + li::before {
+    display: block;
+    margin-inline: 0.6rem;
+  }
+}
+
+/* Scroll cue (only where the first screen has room for it) */
+.scroll-cue {
+  display: none;
+}
+@media (width >= 64rem) and (height >= 50rem) {
+  .scroll-cue {
+    position: absolute;
+    top: calc(100svh - 3.75rem);
+    left: 50%;
+    display: flex;
+    justify-content: center;
+    width: 1.5rem;
+    height: 2.5rem;
+    margin-left: -0.75rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+  }
+  .scroll-cue span {
+    width: 3px;
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    animation: wheel 1.8s ease-in-out infinite;
+  }
+}
+@keyframes wheel {
+  70% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  71% {
+    transform: none;
+  }
+}
+
+/* Ticker */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--color-line);
+  padding-block: 1.5rem;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee ul {
+  display: flex;
+}
+.marquee li {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  white-space: nowrap;
+  color: var(--color-muted);
+  transition: color 0.2s;
+}
+.marquee li:hover {
+  color: var(--color-ink);
+}
+.marquee li::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--color-accent);
+  transform: rotate(45deg);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Reveal directions */
+.js [data-reveal='left'] {
+  transform: translateX(-48px);
+}
+.js [data-reveal='right'] {
+  transform: translateX(48px);
+}
+.js [data-reveal='zoom'] {
+  transform: translateY(28px) scale(0.92);
+}
+.js [data-reveal='left'].is-in,
+.js [data-reveal='right'].is-in,
+.js [data-reveal='zoom'].is-in {
+  transform: none;
+}
+
+/* Skills pop in */
+.js [data-reveal]:not(.is-in) .pop {
+  opacity: 0;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.85);
+  }
+}
+.js [data-reveal].is-in .pop {
+  animation: pop 0.55s var(--ease-out-soft) calc(var(--i, 0) * 70ms) backwards;
+}
+
+/* Tilt cards and award rows */
+.tilt {
+  transition:
+    transform 0.15s ease-out,
+    border-color 0.3s;
+  will-change: transform;
+}
+.award {
+  position: relative;
+  isolation: isolate;
+}
+.award::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(240 168 104 / 0.09), transparent 70%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out-soft);
+}
+.award:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro .intro-screen {
+    display: none;
+  }
+  .js [data-reveal]:not(.is-in) .pop {
+    opacity: 1;
+  }
+  .marquee-track {
+    transform: none;
+  }
+  .packet,
+  .btn::after {
+    display: none;
+  }
+  .js [data-build]:not(.is-in) .stage {
+    opacity: 1;
+  }
+  .js [data-reveal]:not(.is-in) .wipe {
+    clip-path: none;
+    transform: none;
+  }
+  .js [data-reveal].draw-rule:not(.is-in)::before,
+  .js .timeline:not(.is-in)::before {
+    transform: none;
+  }
+  .spot:hover,
+  .tags li:hover {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .intro .intro-screen {
+    display: none;
+  }
+  .js [data-reveal]:not(.is-in) .pop {
+    opacity: 1;
+  }
+  .js [data-build]:not(.is-in) .stage {
+    opacity: 1;
+  }
+  .js [data-reveal]:not(.is-in) .wipe {
+    clip-path: none;
+    transform: none;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
